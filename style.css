@@ -1,0 +1,268 @@
+:root {
+  --black: #000;
+  --white: #fff;
+  --gray: #f4f4f4;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  background: var(--white);
+  color: var(--black);
+}
+
+header {
+  background: var(--black);
+  color: var(--white);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--black);
+  padding: 15px;
+  text-align: center;
+  z-index: 1000;
+}
+
+nav a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #aaa;
+}
+
+section {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+section h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--black);
+  margin: 10px auto 0;
+}
+
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card {
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 4px 4px 0px var(--black);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 8px 8px 0px var(--black);
+}
+
+.card img {
+  width: 50%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0 0 10px;
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid var(--black);
+  background: var(--black);
+  color: var(--white);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+footer {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+/* Advanced Image Slider Styles */
+.slideshow-container {
+  max-width: 100%;
+  position: relative;
+  margin: auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mySlides {
+  display: none;
+}
+
+.mySlides.active {
+  display: block;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Modern Circular Navigation Arrows */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: rgba(0,0,0,0.7);
+  border: none;
+  user-select: none;
+  z-index: 10;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prev {
+  left: 15px;
+}
+
+.next {
+  right: 15px;
+}
+
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.9);
+  transform: translateY(-50%) scale(1.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Custom arrow icons using CSS */
+.prev::before {
+  content: "‹";
+  font-size: 20px;
+}
+
+.next::before {
+  content: "›";
+  font-size: 20px;
+}
+
+/* Navigation dots */
+.dots-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 5px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.dot.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fade animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: 0.4}
+  to {opacity: 1}
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .prev, .next {
+    width: 35px;
+    height: 35px;
+    left: 10px;
+    right: 10px;
+  }
+  
+  .next {
+    right: 10px;
+  }
+  
+  .prev::before, .next::before {
+    font-size: 18px;
+  }
+}

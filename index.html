@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mach Alpha - Where Ideas Take Flight</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#000; --white:#fff; --gray:#f4f4f4;
+    }
+    *{box-sizing:border-box; scroll-behavior:smooth;}
+    body{
+      font-family:'Poppins',sans-serif;
+      margin:0; padding:0; line-height:1.6;
+      background:var(--white); color:var(--black);
+    }
+    header{
+      background:var(--black); color:var(--white);
+      padding:80px 20px; text-align:center;
+    }
+    header h1{font-family:'Montserrat',sans-serif; font-size:3rem; margin:0 0 10px;}
+    header p{font-size:1.1rem; opacity:0.85; margin:0;}
+    nav{position:sticky; top:0; background:var(--black); padding:12px; text-align:center; z-index:1000;}
+    nav a{margin:0 18px; color:var(--white); text-decoration:none; font-weight:600; transition:color .25s;}
+    nav a:hover{color:#aaa;}
+    section{padding:70px 20px; text-align:center;}
+    section h2{font-family:'Montserrat',sans-serif; font-size:2rem; margin-bottom:18px; display:inline-block; position:relative;}
+    section h2::after{content:""; display:block; width:50px; height:3px; background:var(--black); margin:10px auto 0;}
+    .portfolio{
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px; margin-top:30px; align-items:start;
+    }
+    .card{
+      background:var(--white); border:2px solid var(--black); border-radius:15px;
+      overflow:hidden; box-shadow:4px 4px 0px var(--black);
+      transition:transform .28s, box-shadow .28s; cursor:default;
+    }
+    .card:hover{transform:translateY(-8px) scale(1.01); box-shadow:8px 8px 0px var(--black);}
+    .card img{width:100%; height:180px; object-fit:cover; display:block;}
+    .card-content{padding:18px;}
+    .card-content h3{font-family:'Montserrat',sans-serif; margin:0 0 8px; font-size:1.1rem;}
+    .card-content p{font-size:.95rem; margin:0 0 12px; color:#222;}
+    .btn{display:inline-block; padding:8px 14px; border:2px solid var(--black); background:var(--black); color:var(--white); border-radius:8px; font-weight:600; text-decoration:none; transition:all .25s;}
+    .btn:hover{background:var(--white); color:var(--black);}
+
+    /* Slideshow */
+    .slideshow-container{max-width:100%; position:relative; margin:auto; border-radius:10px; overflow:hidden; background:var(--gray);}
+    .mySlides{display:none;}
+    .mySlides img{width:100%; height:300px; object-fit:cover; display:block;}
+    .prev,.next{
+      cursor:pointer; position:absolute; top:50%; transform:translateY(-50%);
+      width:40px; height:40px; color:#fff; font-weight:bold; font-size:18px;
+      background:rgba(0,0,0,0.7); border:none; z-index:10; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; user-select:none;
+      transition:transform .2s, background .2s;
+    }
+    .prev{left:12px;} .next{right:12px;}
+    .prev:hover,.next:hover{transform:translateY(-50%) scale(1.15); background:rgba(0,0,0,0.9); box-shadow:0 6px 14px rgba(0,0,0,0.25);}
+    .dots-container{text-align:center; padding:12px 0 18px;}
+    .dot{cursor:pointer; height:12px; width:12px; margin:0 6px; background:#bbb; border-radius:50%; display:inline-block; transition:background-color .4s;}
+    .dot.active,.dot:hover{background:#717171;}
+    .fade{animation-name:fade; animation-duration:1s;}
+    @keyframes fade{from{opacity:.3} to{opacity:1}}
+
+    /* responsive tweaks */
+    @media (max-width:600px){
+      header h1{font-size:2rem;}
+      .mySlides img{height:220px;}
+    }
+  </style>
+</head>
+<body>
+  <header data-aos="fade-down">
+    <h1>Mach Alpha</h1>
+    <p>Where Ideas Take Flight</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about" data-aos="fade-up">
+    <h2>About Us</h2>
+    <p>Mach Alpha, an Aerospace startup pioneering UAVs, advanced automation, AI, and experimental aerial vehicles, is reshaping the boundaries of innovation and technology. At Mach Alpha, we provide end-to-end aerospace solutions, from aircraft design and VTOL UAV development to autonomous systems and AI-driven guidance, navigation, and control. Our expertise spans predictive maintenance, mission planning, aerodynamics, propulsion, and structural design, backed by high-fidelity analysis such as CFD, FEA, and thermal simulations. We specialize in 3D CAD modeling, real-time flight simulations, drones, anti-drone systems, missiles, and rockets. Additionally, we offer advanced control systems, avionics, embedded electronics, and complete prototyping and manufacturing support.</p>
+    
+    <h2>Some notable projects</h2>
+    <div class="portfolio">
+
+      <!-- Delta UAV (slider 0) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="0">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Aquila%20v2.92.png" alt="Delta UAV - View 1"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Aquila%20v2.91.png" alt="Delta UAV - View 2"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Aquila%20v2.89.png" alt="Delta UAV - View 3"></div>
+          <button class="prev" onclick="plusSlides(-1,0)">❮</button>
+          <button class="next" onclick="plusSlides(1,0)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,0)"></span>
+          <span class="dot" onclick="currentSlide(2,0)"></span>
+          <span class="dot" onclick="currentSlide(3,0)"></span>
+        </div>
+        <div class="card-content">
+          <h3>Delta UAV</h3>
+          <p>Strategic Loitering Munition - Deep ISR-Strike Dominance. A customizable multi-mission platform with AI capabilities.</p>
+        </div>
+      </div>
+
+      <!-- FPV ANTI-DRONE (slider 1) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="1">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/1.png" alt="FPV - View 1"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/2.png" alt="FPV - View 2"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/3.png" alt="FPV - View 3"></div>
+          <button class="prev" onclick="plusSlides(-1,1)">❮</button>
+          <button class="next" onclick="plusSlides(1,1)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,1)"></span>
+          <span class="dot" onclick="currentSlide(2,1)"></span>
+          <span class="dot" onclick="currentSlide(3,1)"></span>
+        </div>
+        <div class="card-content">
+          <h3>FPV ANTI-DRONE Interceptor</h3>
+          <p>Transforms airspace defense via intelligent, autonomous interception with multiple engagement options.</p>
+        </div>
+      </div>
+
+      <!-- UAV Interceptor (slider 2) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="2">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/1%20(2).png" alt="UAV Interceptor - View 1"></div>
+                    <button class="prev" onclick="plusSlides(-1,2)">❮</button>
+          <button class="next" onclick="plusSlides(1,2)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,2)"></span>
+          <span class="dot" onclick="currentSlide(2,2)"></span>
+          <span class="dot" onclick="currentSlide(3,2)"></span>
+        </div>
+        <div class="card-content">
+          <h3>UAV Interceptor</h3>
+          <p>High-speed interceptor designed for air defense: AI-driven targeting and rapid autonomous engagement.</p>
+        </div>
+      </div>
+
+      <!-- Firefighter Drone (slider 3) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="3">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Fire%20Fighter%20coaxial%20hexacopter%20v5.104.png" alt="Firefighter - View 1"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Fire%20Fighter%20coaxial%20hexacopter%20v5.106.png" alt="Firefighter - View 2"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Fire%20Fighter%20coaxial%20hexacopter%20v5.108.png" alt="Firefighter - View 3"></div>
+          <button class="prev" onclick="plusSlides(-1,3)">❮</button>
+          <button class="next" onclick="plusSlides(1,3)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,3)"></span>
+          <span class="dot" onclick="currentSlide(2,3)"></span>
+          <span class="dot" onclick="currentSlide(3,3)"></span>
+        </div>
+        <div class="card-content">
+          <h3>Firefighter Drone</h3>
+          <p>Coaxial hexa-copter for precision payloads, automated delivery, and stabilized flight control for tactical operations.</p>
+        </div>
+      </div>
+
+      <!-- Security Drone (slider 4) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="4">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Security%20drone%202.jpeg" alt="Security Drone - View 1"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Security%20drone%203.jpeg" alt="Security Drone - View 2"></div>
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/Security%20drone%204.jpeg" alt="Security Drone - View 3"></div>
+          <button class="prev" onclick="plusSlides(-1,4)">❮</button>
+          <button class="next" onclick="plusSlides(1,4)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,4)"></span>
+          <span class="dot" onclick="currentSlide(2,4)"></span>
+          <span class="dot" onclick="currentSlide(3,4)"></span>
+        </div>
+        <div class="card-content">
+          <h3>Security Drone</h3>
+          <p>Versatile UAV engineered for perimeter defense, autonomous surveillance, and adaptive threat response.</p>
+        </div>
+      </div>
+
+      <!-- eVTOL (slider 5) -->
+      <div class="card">
+        <div class="slideshow-container" data-slider="5">
+          <div class="mySlides fade"><img src="https://raw.githubusercontent.com/Shazib-Khan/machalpha-HTML-portfolio/main/VTOL%201.png" alt="eVTOL - View 1"></div>
+          <button class="prev" onclick="plusSlides(-1,5)">❮</button>
+          <button class="next" onclick="plusSlides(1,5)">❯</button>
+        </div>
+        <div class="dots-container">
+          <span class="dot active" onclick="currentSlide(1,5)"></span>
+        </div>
+        <div class="card-content">
+          <h3>eVTOL</h3>
+          <p>High-efficiency eVTOL for urban air mobility and cargo/medical transport with autonomous flight control.</p>
+        </div>
+      </div>
+
+    </div> <!-- end .portfolio -->
+  </section>
+
+  <section id="contact" data-aos="fade-up">
+    <h2>Contact Us</h2>
+    <p>Email: info@machalpha.com</p>
+    <p>Phone: +92-312-6240567</p>
+ <div style="text-align:center; margin-top:20px;">
+  <a href="https://machalpha.com" target="_blank" 
+     style="display:inline-block; padding:12px 24px; background:#000; color:#fff; border-radius:8px; text-decoration:none; font-weight:bold;">
+     Visit Our Website
+  </a>
+</div>
+
+
+  <footer>
+    <p>&copy; 2025 Mach Alpha | All Rights Reserved</p>
+  </footer>
+
+  <!-- AOS script -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // Dynamic multi-slider logic (detects number of sliders and manages each)
+    let slideIndex = [];
+    let slideTimer = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({ duration:1000, once:true });
+
+      const sliderContainers = document.querySelectorAll('.slideshow-container');
+      const slidersCount = sliderContainers.length;
+
+      // initialize arrays based on found sliders
+      slideIndex = new Array(slidersCount).fill(0);
+      slideTimer = new Array(slidersCount).fill(null);
+
+      // initialize each slider
+      for (let i = 0; i < slidersCount; i++) {
+        showSlides(0, i);
+        startAutoSlide(i);
+      }
+    });
+
+    function startAutoSlide(index) {
+      if (slideTimer[index]) clearInterval(slideTimer[index]);
+      slideTimer[index] = setInterval(() => {
+        slideIndex[index]++;
+        showSlides(slideIndex[index], index);
+      }, 3000);
+    }
+
+    function plusSlides(n, sliderIdx) {
+      if (typeof slideTimer[sliderIdx] !== 'undefined') clearInterval(slideTimer[sliderIdx]);
+      slideIndex[sliderIdx] += n;
+      showSlides(slideIndex[sliderIdx], sliderIdx);
+      startAutoSlide(sliderIdx);
+    }
+
+    function currentSlide(n, sliderIdx) {
+      if (typeof slideTimer[sliderIdx] !== 'undefined') clearInterval(slideTimer[sliderIdx]);
+      slideIndex[sliderIdx] = n - 1;
+      showSlides(slideIndex[sliderIdx], sliderIdx);
+      startAutoSlide(sliderIdx);
+    }
+
+    function showSlides(n, sliderIdx) {
+      const containers = document.querySelectorAll('[data-slider="' + sliderIdx + '"]');
+      if (containers.length === 0) return;
+      const slides = containers[0].getElementsByClassName('mySlides');
+      const dots = containers[0].parentElement.querySelectorAll('.dot');
+
+      if (slides.length === 0) return;
+
+      if (typeof slideIndex[sliderIdx] === 'undefined') slideIndex[sliderIdx] = 0;
+      if (n >= slides.length) slideIndex[sliderIdx] = 0;
+      if (n < 0) slideIndex[sliderIdx] = slides.length - 1;
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = 'none';
+        if (dots[i]) dots[i].classList.remove('active');
+      }
+
+      slides[slideIndex[sliderIdx]].style.display = 'block';
+      if (dots[slideIndex[sliderIdx]]) dots[slideIndex[sliderIdx]].classList.add('active');
+    }
+  </script>
+</body>
+</html>
